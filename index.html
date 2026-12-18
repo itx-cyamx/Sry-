@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mitrr ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#ffe0ec,#ffd1dc,#f9d9ff);
+  color: #713b55;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  position: relative;
+}
+
+h1 {
+  font-size: clamp(35px, 9vw, 55px);
+  color: #d63384;
+  margin-bottom: 15px;
+  text-shadow: 2px 3px 10px #ffffff;
+}
+
+.subtitle {
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.main-sticker {
+  width: 190px;
+  max-width: 65%;
+  border-radius: 20px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 10px #d88ca8);
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.music-btn, .reveal-btn {
+  border: none;
+  background: #d63384;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  margin: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #d98aaa;
+}
+
+section {
+  padding: 55px 20px;
+}
+
+.card {
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 28px 22px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.68);
+  box-shadow: 0 8px 25px rgba(180,80,120,.13);
+  line-height: 1.8;
+}
+
+h2 {
+  color: #d63384;
+  margin-bottom: 18px;
+  font-size: 27px;
+}
+
+p {
+  font-size: 16px;
+}
+
+.stickers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.stickers img {
+  width: 125px;
+  height: 145px;
+  object-fit: contain;
+  border-radius: 15px;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.message {
+  display: none;
+  margin-top: 20px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ff5c9a;
+  pointer-events: none;
+  animation: rise linear forwards;
+  z-index: 5;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  padding: 35px 15px;
+  color: #a34c76;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hero">
+
+  <h1>Hey Mitrr ❤️</h1>
+
+  <p class="subtitle">
+    Ek chhoti si baat kehni thi aapse...
+  </p>
+
+  <img class="main-sticker" src="106766.jpg" alt="Cute crying bear">
+
+  <br>
+
+  <button class="music-btn" onclick="toggleMusic()" id="musicButton">
+    🎵 Play Our Music
+  </button>
+
+  <p style="font-size:13px;margin-top:8px;">
+    A little something made just for you 💗
+  </p>
+
+</div>
+
+<section>
+  <div class="card">
+    <h2>I'm Sorry 🥺</h2>
+
+    <p>
+      Pata hai kabhi kabhi meri baatein ya meri harkatein
+      aapko pareshan kar deti hain.
+      Shayad main har baar apni baat sahi tareeke se
+      samjha nahi paata.
+      <br><br>
+      Lekin mera intention kabhi bhi aapko hurt karna
+      nahi hota.
+      Agar meri kisi baat se aapka dil dukha hai,
+      toh sach mein sorry. ❤️
+    </p>
+
+    <div class="stickers">
+      <img src="106765.gif" alt="Crying bear sticker">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Please Don't Be Sad 🐧</h2>
+
+    <p>
+      Aapki smile bahut precious hai.
+      Isliye jab bhi aap udaas hoti hain,
+      toh dil karta hai ki bas aapko hasa doon.
+      <br><br>
+      Har baat perfect nahi hoti,
+      lekin kuch log important hote hain.
+      Aur aap unmein se ek hain. 💗
+    </p>
+
+    <div class="stickers">
+      <img src="106767.png" alt="Cute blue penguin">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>One Last Thing 💌</h2>
+
+    <p>
+      Main aapse bas itna kehna chahta hoon
+      ki apna khayal rakha kijiye.
+      Khud ko kabhi kam mat samajhna.
+      <br><br>
+      Aur haan... meri taraf se ek tight wala hug. 🫂
+    </p>
+
+    <button class="reveal-btn" onclick="showMessage()">
+      Open My Little Message 💝
+    </button>
+
+    <div class="message" id="secretMessage">
+      <h2>You're Special ❤️</h2>
+      <p>
+        Chahe kitni bhi nok-jhok ho jaaye,
+        I genuinely wish happiness for you.
+        <br><br>
+        Smile please, Mitrr. 🥹💕
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with lots of love and a little apology ❤️
+  <br>
+  Just for you, Mitrr.
+</footer>
+
+<script>
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicButton.innerHTML = "⏸ Pause Music";
+    } catch (error) {
+      musicButton.innerHTML = "⚠️ Tap to Play Again";
+      alert("Music play nahi hua. Check karo music.mp3 GitHub par upload hai ya nahi.");
+    }
+  } else {
+    music.pause();
+    musicButton.innerHTML = "🎵 Play Our Music";
+  }
+}
+
+function showMessage() {
+  const message = document.getElementById("secretMessage");
+  message.style.display = "block";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💗","💖","🩷"][Math.floor(Math.random()*5)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  heart.style.animationDuration = (4 + Math.random()*4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 650);
+</script>
+
+</body>
+</html>
