@@ -7,287 +7,191 @@
 <title>For Mitrr ❤️</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Georgia,serif;
+background:linear-gradient(145deg,#ffe4ed,#fbd4e9,#f4dcff);
+color:#783d59;text-align:center;overflow-x:hidden
 }
-
-body {
-  font-family: 'Trebuchet MS', sans-serif;
-  background: linear-gradient(135deg,#ffe0ec,#ffd1dc,#f9d9ff);
-  color: #713b55;
-  text-align: center;
-  overflow-x: hidden;
+.hero{
+min-height:100vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;padding:30px 20px
 }
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 35px 20px;
-  position: relative;
+h1{font-size:clamp(38px,10vw,58px);color:#d63384;margin:15px}
+h2{color:#d63384;margin-bottom:18px}
+p{line-height:1.9;font-size:16px}
+.card{
+background:#ffffffb8;border-radius:25px;padding:28px 22px;
+margin:25px auto;max-width:520px;width:90%;
+box-shadow:0 10px 30px #c77b9b30
 }
-
-h1 {
-  font-size: clamp(35px, 9vw, 55px);
-  color: #d63384;
-  margin-bottom: 15px;
-  text-shadow: 2px 3px 10px #ffffff;
+button{
+border:0;border-radius:30px;background:#d63384;color:white;
+padding:14px 25px;font-size:16px;margin:18px 5px;cursor:pointer
 }
-
-.subtitle {
-  font-size: 17px;
-  margin-bottom: 25px;
+.stickers{
+display:flex;justify-content:center;flex-wrap:wrap;
+gap:15px;margin-top:22px
 }
-
-.main-sticker {
-  width: 190px;
-  max-width: 65%;
-  border-radius: 20px;
-  animation: float 3s ease-in-out infinite;
-  filter: drop-shadow(0 8px 10px #d88ca8);
+.stickers img{
+width:125px;height:145px;object-fit:contain;
+animation:float 3s infinite ease-in-out
 }
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+.mainSticker{
+width:190px;height:210px;object-fit:contain;
+animation:float 3s infinite ease-in-out
 }
-
-.music-btn, .reveal-btn {
-  border: none;
-  background: #d63384;
-  color: white;
-  padding: 13px 24px;
-  border-radius: 30px;
-  font-size: 15px;
-  margin: 12px;
-  cursor: pointer;
-  box-shadow: 0 5px 15px #d98aaa;
+@keyframes float{50%{transform:translateY(-12px)}}
+section{padding:35px 0}
+#secret{display:none;margin-top:20px}
+footer{padding:35px;color:#a44b77}
+.heart{
+position:fixed;bottom:-30px;pointer-events:none;
+animation:rise 6s linear forwards;z-index:10
 }
-
-section {
-  padding: 55px 20px;
+@keyframes rise{
+to{transform:translateY(-110vh);opacity:0}
 }
-
-.card {
-  max-width: 520px;
-  margin: 20px auto;
-  padding: 28px 22px;
-  border-radius: 25px;
-  background: rgba(255,255,255,.68);
-  box-shadow: 0 8px 25px rgba(180,80,120,.13);
-  line-height: 1.8;
-}
-
-h2 {
-  color: #d63384;
-  margin-bottom: 18px;
-  font-size: 27px;
-}
-
-p {
-  font-size: 16px;
-}
-
-.stickers {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 25px;
-}
-
-.stickers img {
-  width: 125px;
-  height: 145px;
-  object-fit: contain;
-  border-radius: 15px;
-  animation: float 3.5s ease-in-out infinite;
-}
-
-.message {
-  display: none;
-  margin-top: 20px;
-  animation: appear 1s ease;
-}
-
-@keyframes appear {
-  from {opacity:0; transform:translateY(15px);}
-  to {opacity:1; transform:translateY(0);}
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  color: #ff5c9a;
-  pointer-events: none;
-  animation: rise linear forwards;
-  z-index: 5;
-}
-
-@keyframes rise {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-footer {
-  padding: 35px 15px;
-  color: #a34c76;
-  font-size: 14px;
-}
-
 </style>
 </head>
 
 <body>
 
 <audio id="bgMusic" loop preload="auto">
-  <source src="music.mp3" type="audio/mpeg">
+<source src="Tu.mp3" type="audio/mpeg">
 </audio>
 
 <div class="hero">
-
-  <h1>Hey Mitrr ❤️</h1>
-
-  <p class="subtitle">
-    Ek chhoti si baat kehni thi aapse...
-  </p>
-
-  <img class="main-sticker" src="106766.jpg" alt="Cute crying bear">
-
-  <br>
-
-  <button class="music-btn" onclick="toggleMusic()" id="musicButton">
-    🎵 Play Our Music
-  </button>
-
-  <p style="font-size:13px;margin-top:8px;">
-    A little something made just for you 💗
-  </p>
-
+<h1>Hey Mitrr ❤️</h1>
+<p>Ek chhoti si baat kehni thi aapse...</p>
+<div id="mainSticker"></div>
+<button onclick="toggleMusic()" id="musicBtn">
+🎵 Play Our Music
+</button>
+<p style="font-size:13px">A little surprise, just for you 💗</p>
 </div>
 
 <section>
-  <div class="card">
-    <h2>I'm Sorry 🥺</h2>
-
-    <p>
-      Pata hai kabhi kabhi meri baatein ya meri harkatein
-      aapko pareshan kar deti hain.
-      Shayad main har baar apni baat sahi tareeke se
-      samjha nahi paata.
-      <br><br>
-      Lekin mera intention kabhi bhi aapko hurt karna
-      nahi hota.
-      Agar meri kisi baat se aapka dil dukha hai,
-      toh sach mein sorry. ❤️
-    </p>
-
-    <div class="stickers">
-      <img src="106765.gif" alt="Crying bear sticker">
-    </div>
-  </div>
+<div class="card">
+<h2>I'm Sorry 🥺</h2>
+<p>
+Pata hai kabhi kabhi meri baatein aapko pareshan kar deti hain.
+Shayad main har baar apni feelings sahi se express nahi kar paata.
+<br><br>
+Lekin mera intention kabhi bhi aapko hurt karna nahi hota.
+Agar meri kisi baat se aapka dil dukha hai,
+toh sach mein I'm sorry. ❤️
+</p>
+<div class="stickers" id="stickerOne"></div>
+</div>
 </section>
 
 <section>
-  <div class="card">
-    <h2>Please Don't Be Sad 🐧</h2>
-
-    <p>
-      Aapki smile bahut precious hai.
-      Isliye jab bhi aap udaas hoti hain,
-      toh dil karta hai ki bas aapko hasa doon.
-      <br><br>
-      Har baat perfect nahi hoti,
-      lekin kuch log important hote hain.
-      Aur aap unmein se ek hain. 💗
-    </p>
-
-    <div class="stickers">
-      <img src="106767.png" alt="Cute blue penguin">
-    </div>
-  </div>
+<div class="card">
+<h2>Please Don't Be Sad 🐧</h2>
+<p>
+Aapki smile bahut precious hai.
+Jab aap udaas hoti hain toh dil karta hai
+ki bas aapko hasa doon.
+<br><br>
+Har baat perfect nahi hoti,
+lekin aap mere liye special hain. 💗
+</p>
+<div class="stickers" id="stickerTwo"></div>
+</div>
 </section>
 
 <section>
-  <div class="card">
-    <h2>One Last Thing 💌</h2>
-
-    <p>
-      Main aapse bas itna kehna chahta hoon
-      ki apna khayal rakha kijiye.
-      Khud ko kabhi kam mat samajhna.
-      <br><br>
-      Aur haan... meri taraf se ek tight wala hug. 🫂
-    </p>
-
-    <button class="reveal-btn" onclick="showMessage()">
-      Open My Little Message 💝
-    </button>
-
-    <div class="message" id="secretMessage">
-      <h2>You're Special ❤️</h2>
-      <p>
-        Chahe kitni bhi nok-jhok ho jaaye,
-        I genuinely wish happiness for you.
-        <br><br>
-        Smile please, Mitrr. 🥹💕
-      </p>
-    </div>
-  </div>
+<div class="card">
+<h2>One Last Thing 💌</h2>
+<p>
+Main bas itna kehna chahta hoon,
+apna khayal rakha kijiye.
+Khud ko kabhi kam mat samajhna.
+<br><br>
+Aur meri taraf se ek tight wala hug. 🫂
+</p>
+<button onclick="showMessage()">
+Open My Little Message 💝
+</button>
+<div id="secret">
+<h2>You're Special ❤️</h2>
+<p>
+Chahe kitni bhi nok-jhok ho jaaye,
+I genuinely wish happiness for you.
+<br><br>
+Smile please, Mitrr. 🥹💕
+</p>
+</div>
+</div>
 </section>
 
 <footer>
-  Made with lots of love and a little apology ❤️
-  <br>
-  Just for you, Mitrr.
+Made with love, just for you Mitrr ❤️
 </footer>
 
 <script>
-const music = document.getElementById("bgMusic");
-const musicButton = document.getElementById("musicButton");
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
 
-async function toggleMusic() {
-  if (music.paused) {
-    try {
-      await music.play();
-      musicButton.innerHTML = "⏸ Pause Music";
-    } catch (error) {
-      musicButton.innerHTML = "⚠️ Tap to Play Again";
-      alert("Music play nahi hua. Check karo music.mp3 GitHub par upload hai ya nahi.");
-    }
-  } else {
-    music.pause();
-    musicButton.innerHTML = "🎵 Play Our Music";
-  }
+async function toggleMusic(){
+if(music.paused){
+try{
+await music.play();
+musicBtn.textContent="⏸ Pause Music";
+}catch(e){
+alert("Song play nahi hua. Tu.mp3 file ka naam check karo.");
+}
+}else{
+music.pause();
+musicBtn.textContent="🎵 Play Our Music";
+}
 }
 
-function showMessage() {
-  const message = document.getElementById("secretMessage");
-  message.style.display = "block";
+function showMessage(){
+document.getElementById("secret").style.display="block";
 }
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = ["❤️","💕","💗","💖","🩷"][Math.floor(Math.random()*5)];
-
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random()*20) + "px";
-  heart.style.animationDuration = (4 + Math.random()*4) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 8000);
+function heart(){
+const h=document.createElement("div");
+h.className="heart";
+h.textContent=["❤️","💕","💗","💖","🩷"][Math.floor(Math.random()*5)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(18+Math.random()*15)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
 }
+setInterval(heart,650);
 
-setInterval(createHeart, 650);
+// Automatically load the three uploaded stickers
+async function loadStickers(){
+const repo="https://api.github.com/repos/itx-cyamx/Sorry-/contents/";
+try{
+const response=await fetch(repo);
+if(!response.ok)throw new Error("Files not found");
+const files=await response.json();
+const images=files.filter(f=>
+f.name.startsWith("IMG_") &&
+/\.(jpg|jpeg|png|gif|webp)$/i.test(f.name)
+).sort((a,b)=>a.name.localeCompare(b.name));
+
+const places=["mainSticker","stickerOne","stickerTwo"];
+
+images.slice(0,3).forEach((file,i)=>{
+const img=document.createElement("img");
+img.src=file.download_url;
+img.alt="Cute sticker";
+if(i===0){
+img.className="mainSticker";
+}
+document.getElementById(places[i]).appendChild(img);
+});
+}catch(e){
+console.log("Sticker loading error:",e);
+document.getElementById("mainSticker").textContent="❤️";
+}
+}
+loadStickers();
 </script>
 
 </body>
